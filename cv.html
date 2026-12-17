@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krilsha Shrestha</title>
+
+    <!-- Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        .form-box {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 2px solid black;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        .form-box input,
+        .form-box textarea {
+            width: 100%;
+            padding: 6px;
+            margin: 4px 0 12px;
+            box-sizing: border-box;
+        }
+    body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 15px;
+    line-height: 1.5;
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+hr, section h2 {
+    border-bottom: 1px solid #444;
+    padding-bottom: 4px;
+}
+
+p {
+    text-align: justify;
+}
+
+/* Desktop: photo on the left, text wraps beside it */
+.profile-pic {
+    float: left;
+    width: 120px;
+    height: 150px;
+    border: 1px solid black;
+    margin: 0 20px 10px 0;
+}
+
+#about {
+    overflow: hidden;
+}
+
+.skills-container {
+    display: flex;
+    gap: 100px;
+}
+
+table th {
+    text-align: left;
+    padding-right: 20px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* Mobile: photo centered on top, skills stacked */
+@media (max-width: 600px) {
+    .profile-pic {
+        float: none;
+        display: block;
+        margin: 0 auto 15px;
+    }
+
+    .skills-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contact {
+        font-size: 14px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>KRILSHA SHRESTHA</h1>
+        <!-- Inline CSS -->
+        <p class="contact" style="text-align: center;">
+            <i class="fa-solid fa-envelope"></i> krilshashrestha@gmail.com |
+            <i class="fa-solid fa-phone"></i> 9841895163 |
+            <i class="fa-solid fa-location-dot"></i> Imadol, Lalitpur
+        </p>
+    </header>
+
+    <main>
+
+        <section id="about">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQENcH4MXuCXZw/profile-displayphoto-scale_400_400/B56Zm0tU.PHAAg-/0/1759673406012?e=1799280000&v=beta&t=ABZDgXaawwvUxxO53RXvA_2W0WtJGMv7IZl_Xqkkpk0" alt="Krilsha Shrestha" class="profile-pic">
+            <p>
+                Motivated computer engineering student with strong leadership,
+                teamwork and problem-solving skills and hands-on experience
+                organizing tech events with Google Developer Group (GDG)
+                Kathmandu. Active in hackathons, workshops and UI/UX
+                competitions, with foundational knowledge of Python, R, AI/ML
+                and prompt engineering. Seeking opportunities to apply my
+                technical knowledge, gain practical industry experience and
+                contribute to the tech community.
+            </p>
+        </section>
+
+        <section id="education">
+            <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+            <table>
+                <tr><th>College</th><td>SEC</td></tr>
+                <tr><th>Level</th><td>Undergraduate</td></tr>
+                <tr><th>Year</th><td>3</td></tr>
+                <tr><th>Major</th><td>Computer Engineering</td></tr>
+            </table>
+        </section>
+
+        <section id="skills">
+            <h2><i class="fa-solid fa-code"></i> Skills</h2>
+            <div class="skills-container">
+                <div>
+                    <h3>Technical Skills</h3>
+                    <ol>
+                        <li>Basic coding</li>
+                        <li>Python (basic)</li>
+                        <li>R (basic)</li>
+                        <li>AI/ML (basic)</li>
+                        <li>UI/UX design</li>
+                        <li>Jira</li>
+                        <li>GitHub</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>Professional Skills</h3>
+                    <ol type="i">
+                        <li>Communication</li>
+                        <li>Leadership</li>
+                        <li>Teamwork</li>
+                        <li>Time management</li>
+                        <li>Punctuality</li>
+                        <li>Creativity</li>
+                        <li>Teaching</li>
+                        <li>Event organizing</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2><i class="fa-solid fa-diagram-project"></i> Projects / Experience</h2>
+            <dl>
+                <dt>Drone</dt>
+                <dd>Instrumentation project</dd>
+                <dt>Bus Reservation System</dt>
+                <dd>OOP project</dd>
+                <dt>Digital Menu</dt>
+                <dd>C programming project</dd>
+            </dl>
+        </section>
+
+        <section id="hobbies">
+            <h2><i class="fa-solid fa-heart"></i> Hobbies</h2>
+            <ul>
+                <li>Drawing</li>
+                <li>Volunteering</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2><i class="fa-solid fa-paper-plane"></i> Contact Me</h2>
+            <form action="submit.php" method="post" class="form-box">
+                <label for="fullname">Name:</label>
+                <input type="text" id="fullname" name="fullname">
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone">
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+
+                <input type="submit" value="Send">
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Krilsha Shrestha</p>
+    </footer>
+
+</body>
+</html>
