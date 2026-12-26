@@ -1,2 +1,2 @@
-# CV-Krilsha-Shrestha
-CV using HTML and CSS 
+# CDR
+calculator, dom manipulation, registrationform
