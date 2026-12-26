@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>19</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .error { color: red; font-size: 14px; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #888; padding: 6px 12px; }
+    </style>
+</head>
+<body>
+    <h2>Registration Form</h2>
+
+    <form id="form" novalidate>
+        <label>Full Name: <input type="text" id="fullname"></label>
+        <div class="error" id="nameError"></div><br>
+
+        <label>Email: <input type="email" id="email"></label>
+        <div class="error" id="emailError"></div><br>
+
+        <label>Password: <input type="password" id="password"></label>
+        <div class="error" id="passwordError"></div><br>
+
+        <label>Confirm Password: <input type="password" id="confirm"></label>
+        <div class="error" id="confirmError"></div><br>
+
+        <label>Age: <input type="number" id="age"></label>
+        <div class="error" id="ageError"></div><br>
+
+        <label><input type="checkbox" id="terms"> I agree to terms &amp; conditions</label>
+        <div class="error" id="termsError"></div><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="error" id="userError"></p>
+    <button id="clearBtn" hidden>Clear All Users</button>
+
+    <h2>Registered Users</h2>
+    <table>nw
+        <thead>
+            <tr><th>S.N.</th><th>Name</th><th>Email</th><th>Age</th></tr>
+        </thead>
+        <tbody id="userList"></tbody>
+    </table>
+
+    <script>
+        const form = document.getElementById("form");
+        const clearBtn = document.getElementById("clearBtn");
+        const userError = document.getElementById("userError");
+
+        function getValue(id) {
+            return document.getElementById(id).value;
+        }
+
+        // Shows the message and returns false if there is an error
+        function check(id, message) {
+            document.getElementById(id).textContent = message;
+            return message === "";
+        }
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem("users")) || [];
+        }
+
+        function showUsers() {
+            const list = document.getElementById("userList");
+            list.innerHTML = "";
+
+            getUsers().forEach(function (user, index) {
+                const row = list.insertRow();
+                [index + 1, user.name, user.email, user.age].forEach(function (value) {
+                    row.insertCell().textContent = value;
+                });
+            });
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();   // there is no backend, so never send the form
+            userError.textContent = "";
+            clearBtn.hidden = true;
+
+            const name = getValue("fullname").trim();
+            const email = getValue("email").trim().toLowerCase();
+            const password = getValue("password");
+            const confirm = getValue("confirm");
+            const age = getValue("age");
+            const terms = document.getElementById("terms").checked;
+
+            const results = [
+                check("nameError", name === "" ? "Name is required" :
+                    name.length < 3 ? "Name must be at least 3 characters" : ""),
+                check("emailError", email === "" ? "Email is required" :
+                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Enter a valid email" : ""),
+                check("passwordError", password === "" ? "Password is required" :
+                    password.length < 6 ? "Password must be at least 6 characters" : ""),
+                check("confirmError", confirm === "" ? "Please confirm your password" :
+                    confirm !== password ? "Passwords do not match" : ""),
+                check("ageError", age === "" ? "Age is required" :
+                    Number(age) < 18 ? "Age must be 18 or above" : ""),
+                check("termsError", terms ? "" : "You must agree to the terms")
+            ];
+
+            if (results.includes(false)) return;
+
+            const users = getUsers();
+
+            if (users.some(user => user.email === email)) {
+                userError.textContent = "Error: User already registered";
+                clearBtn.hidden = false;
+                return;
+            }
+
+            users.push({ name: name, email: email, age: Number(age) });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            showUsers();
+            form.reset();
+            alert("Registration successful!");
+        });
+
+        clearBtn.addEventListener("click", function () {
+            localStorage.removeItem("users");
+            userError.textContent = "";
+            clearBtn.hidden = true;
+            showUsers();
+        });
+
+        showUsers();   // show saved users when the page loads
+    </script>
+</body>
+</html>

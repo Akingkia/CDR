@@ -1,0 +1,51 @@
+<html>
+  
+    <head>
+       
+        <title>calculator</title>
+    </head>
+    <body>
+        <h2>CALCULATOR</h2>
+      <label>A<br> <input type="number" id="1"></label>
+       <p id="output1"></p>
+       <label>B<br> <input type="number" id="2"></label>
+       <p id="output2"></p>
+              <button onclick="calculate('add')">ADD</button>
+        <button onclick="calculate('sub')"> SUB </button>
+        <button onclick="calculate('mul')">MUL</button>
+        <button onclick="calculate('div')">DIV</button>
+        <h3>Answer:<span id="result"></span></h3>
+        <script>
+        document.getElementById("1").addEventListener("input", function () {
+            document.getElementById("output1").textContent = this.value;
+        });
+
+        document.getElementById("2").addEventListener("input", function () {
+            document.getElementById("output2").textContent = this.value;
+        });
+
+        function calculate(op) {
+   const aText = document.getElementById("1").value;
+    const bText = document.getElementById("2").value;
+    const result = document.getElementById("result");
+           if (aText === "" || bText === "") {
+        result.textContent = " Error: please enter both A and B";
+        return;   // stop here, don't calculate
+    }
+             const a = Number(aText);
+            
+             let b = Number(bText);
+    
+    let answer;
+            if (op === "add") answer = a + b;
+            else if (op === "sub") answer = a - b;
+            else if (op === "mul") answer = a * b;
+            else answer = b === 0 ? "Cannot divide by zero" : a / b;
+            
+
+            document.getElementById("result").textContent = answer;
+        }
+    </script>
+    </body>
+
+</html>

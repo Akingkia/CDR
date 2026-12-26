@@ -1,0 +1,74 @@
+<!-- <h1 id="changehere"> Hello</h1>
+<button onclick="inputchfn()">Change input</button>
+<input id="input-number" placeholder="number" type="text">
+<div id="error"> inav </div>
+<style>
+#error{
+    display: none;
+    color: red;
+    font-size: 8px;
+}
+</style>
+<input id="input-number-1" placeholder="number1" type="text">
+<input id="input-number-1" placeholder="number2" type="text">
+<button onclick="inputchfn()">calculate sum</button>
+<div id="output">output</div> 
+<div id="error">Both should be number</div>
+<script> 
+    function inputchfn(){
+        let a= document.getElementById("input-number1")
+        let b= document.getElementById("input-number2")
+        let e= document.getElementById("error")
+        let o document.getElementById("output")
+        // console.log(a.value)
+        // let b= document.getElementById("error")
+        let pattern =/^[a-zA-Z]+$/;
+        console.log(pattern.test(a))
+        if(pattern.test(a.value)){
+            b.style.display="none"
+        }
+        else
+            b.style.display="block"
+        // if(a.value.length>=8){
+        // document.getElementById("changehere").innerHTML=a.value
+        // b.style.display="none"
+    }
+    // else{
+    //     b.style.display="block"
+    
+    // }
+
+</script> -->
+<h1 id="change-here">Hello</h1>
+<input id="i1" placeholder="num1" type="text">
+<input id="i2" placeholder="num2" type="text">
+<button onclick ="inputchfn()">calculate sum</button>
+<input id="input-part" placeholder="name">
+
+<div id="output">output</div>
+<div id="error">both should be num</div>
+
+<style>#error{
+    display: none;
+    color: red;
+    font-size: 8px;
+}</style>
+
+<script>    
+    function inputchfn(){
+        let a= document.getElementById("i1")
+        let b= document.getElementById("i2")
+        let e= document.getElementById("error")
+        let o= document.getElementById("output")
+        let pattern =/^[0-9]+$/;
+        if(pattern.test(a.value)&&pattern.test(b.value)){
+            e.style.display="none"
+            o.innerHTML=Number(a.value)+Number(b.value)
+        }
+        else{
+            e.style.display="block"
+            e.innerHTML("both value should be number")
+        }
+
+    }
+</script>
